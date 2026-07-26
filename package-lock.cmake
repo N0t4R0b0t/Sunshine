@@ -53,7 +53,7 @@ CPMDeclarePackage(glad
 # The fork carries WinDisplayDevice device-position and rotation support on top of upstream's v2026.1008.124543.
 # renovate: datasource=git-refs depName=N0t4R0b0t/libdisplaydevice
 # ref=feature/windows-device-positions-rebased
-set(LIBDISPLAYDEVICE_COMMIT ad803e99d4af7b6b68967cf50613a1767b427009)
+set(LIBDISPLAYDEVICE_COMMIT 78a2efb346d9535fb1610ca297b1e5a93bbe7b4b)
 CPMDeclarePackage(libdisplaydevice
         NAME libdisplaydevice
         GIT_REPOSITORY https://github.com/N0t4R0b0t/libdisplaydevice.git
