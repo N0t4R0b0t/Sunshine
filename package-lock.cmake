@@ -50,13 +50,14 @@ CPMDeclarePackage(glad
 )
 
 # libdisplaydevice
-# renovate: datasource=github-tags depName=LizardByte/libdisplaydevice
-set(LIBDISPLAYDEVICE_TAG v2026.1008.124543)
+# The fork carries WinDisplayDevice device-position and rotation support on top of upstream's v2026.1008.124543.
+# renovate: datasource=git-refs depName=N0t4R0b0t/libdisplaydevice
+# ref=feature/windows-device-positions-rebased
+set(LIBDISPLAYDEVICE_COMMIT ad803e99d4af7b6b68967cf50613a1767b427009)
 CPMDeclarePackage(libdisplaydevice
         NAME libdisplaydevice
-        GIT_REPOSITORY https://github.com/LizardByte/libdisplaydevice.git
-        GIT_TAG ${LIBDISPLAYDEVICE_TAG}
-        GIT_SHALLOW TRUE
+        GIT_REPOSITORY https://github.com/N0t4R0b0t/libdisplaydevice.git
+        GIT_TAG ${LIBDISPLAYDEVICE_COMMIT}
         GIT_CONFIG "submodule.active=:(exclude)third-party"
 )
 
