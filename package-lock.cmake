@@ -49,6 +49,25 @@ CPMDeclarePackage(glad
         DOWNLOAD_ONLY YES
 )
 
+# libdatachannel
+# renovate: datasource=github-tags depName=paullouisageneau/libdatachannel
+set(LIBDATACHANNEL_TAG v0.24.5)
+CPMDeclarePackage(libdatachannel
+        NAME libdatachannel
+        GIT_REPOSITORY https://github.com/paullouisageneau/libdatachannel.git
+        GIT_TAG ${LIBDATACHANNEL_TAG}
+        GIT_SHALLOW TRUE
+        # deps/json is only used by the examples, which are disabled.
+        GIT_SUBMODULES deps/libjuice deps/libsrtp deps/plog deps/usrsctp
+        GIT_SUBMODULES_RECURSE FALSE
+        OPTIONS
+        "BUILD_SHARED_LIBS OFF"
+        "NO_EXAMPLES ON"
+        "NO_TESTS ON"
+        # signaling rides on Sunshine's existing HTTPS server instead
+        "NO_WEBSOCKET ON"
+)
+
 # libdisplaydevice
 # renovate: datasource=github-tags depName=LizardByte/libdisplaydevice
 set(LIBDISPLAYDEVICE_TAG v2026.1008.124543)

@@ -41,6 +41,13 @@ add_subdirectory("${CMAKE_SOURCE_DIR}/third-party/lizardbyte-common")
 # libdisplaydevice
 CPMGetPackage(libdisplaydevice)
 
+# libdatachannel, the WebRTC transport used by the browser streaming client.
+# This must come after find_package(OpenSSL) above so it resolves the same OpenSSL we do.
+# Its package-lock options build it static; CPM scopes them to this package only.
+if(SUNSHINE_ENABLE_WEBRTC)
+    CPMGetPackage(libdatachannel)
+endif()
+
 if(SUNSHINE_ENABLE_TRAY)
     if(SUNSHINE_USE_STATIC_QT)
         set(_sunshine_find_library_suffixes "${CMAKE_FIND_LIBRARY_SUFFIXES}")
