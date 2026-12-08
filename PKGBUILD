@@ -1,4 +1,7 @@
-# Edit on github: https://github.com/LizardByte/Sunshine/blob/master/packaging/linux/Arch/PKGBUILD
+# Maintainer: SunshineStream
+# Sunshine issues: https://github.com/SunshineStream/Sunshine/issues
+# Pacman repository issues: https://github.com/LizardByte/pacman-repo/issues
+# Edit on github: https://github.com/SunshineStream/Sunshine/blob/master/packaging/linux/Arch/PKGBUILD
 # Reference: https://wiki.archlinux.org/title/PKGBUILD
 
 ## options
@@ -7,14 +10,14 @@
 : "${_use_cuda:=detect}" # nvenc
 : "${_build_jobs:=4}"  # cap on parallel compile/link jobs; override via MAKEFLAGS or this var on constrained builders
 
-: "${_commit:=01bb5edb163018572bf5f2870427620bef7c3c32}"
+: "${_commit:=36920552f22b79753b305ddfd80ccade47fadbc8}"
 
 pkgname='sunshine'
-pkgver=2026.1018.5342.extra2
+pkgver=2026.1208.44423.extra1
 pkgrel=1
 pkgdesc="Self-hosted game stream host for Moonlight"
 arch=('x86_64' 'aarch64')
-url=https://app.lizardbyte.dev/Sunshine
+url=https://sunshine.lizardbyte.dev
 license=('GPL-3.0-only')
 install=sunshine.install
 
@@ -96,8 +99,9 @@ if [[ "${_use_cuda::1}" == "d" ]] && pacman -Qi cuda &> /dev/null; then
 fi
 
 if [[ "${_use_cuda::1}" == "t" ]]; then
-  optdepends+=(
+  optdepends=(
     'cuda: Nvidia GPU encoding support'
+    "${optdepends[@]}"
   )
 fi
 
@@ -107,27 +111,14 @@ if [[ "${_support_headless_testing::1}" == "t" ]]; then
   )
 fi
 
-# Ensure makedepends, checkdepends, optdepends are sorted
-if [ -n "${makedepends+x}" ]; then
-  mapfile -t tmp_array < <(printf '%s\n' "${makedepends[@]}" | sort)
-  makedepends=("${tmp_array[@]}")
-  unset tmp_array
-fi
-
-if [ -n "${optdepends+x}" ]; then
-  mapfile -t tmp_array < <(printf '%s\n' "${optdepends[@]}" | sort)
-  optdepends=("${tmp_array[@]}")
-  unset tmp_array
-fi
-
 prepare() {
     cd "$pkgname"
     git submodule update --recursive --init --depth 1
 }
 
 build() {
-    export BRANCH="v2026.1018.5342-extra2"
-    export BUILD_VERSION="2026.1018.5342.extra2"
+    export BRANCH="v2026.1208.44423-extra1"
+    export BUILD_VERSION="2026.1208.44423.extra1"
     export COMMIT="${_commit}"
 
     export CC="gcc${_gcc_env_suffix}"
