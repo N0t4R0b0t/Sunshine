@@ -9,7 +9,9 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$(cd "$here/../.." && pwd)"
 build="${BUILD_DIR:-$root/cmake-build-webrtc}"
-ldc="$build/third-party/libdatachannel"
+# CPM fetches libdatachannel into the build tree; set LDC_SRC when CPM_SOURCE_CACHE puts it elsewhere.
+ldc="$build/_deps/libdatachannel-build"
+ldc_src="${LDC_SRC:-$build/_deps/libdatachannel-src}"
 out="${OUT:-$here/build}"
 
 for lib in "$ldc/libdatachannel.a" "$ldc/deps/libjuice/libjuice.a" "$ldc/deps/libsrtp/libsrtp2.a" "$ldc/deps/usrsctp/usrsctplib/libusrsctp.a"; do
@@ -18,7 +20,7 @@ done
 
 mkdir -p "$out"
 flags=(-std=gnu++23 -O1 -g -DRTC_STATIC -DRTC_ENABLE_MEDIA=1 -DRTC_ENABLE_WEBSOCKET=0
-       -I"$here/shim" -I"$root" -I"$root/src/webrtc" -isystem "$root/third-party" -I"$root/third-party/libdatachannel/include")
+       -I"$here/shim" -I"$root" -I"$root/src/webrtc" -isystem "$build/dependency-include" -I"$ldc_src/include")
 
 # Objects are built in parallel but kept to four jobs, since this machine runs out of memory easily.
 compile() { c++ "${flags[@]}" -c "$1" -o "$2"; }
